@@ -1181,7 +1181,7 @@ public class SuppressionPrinter extends Module implements MapPrinter {
             switch (checkpointAction.getLeft()) {
                 case "lineEnd":
                     boolean reachedNorthSide = goal.z < lowerMapCorner.getZ() + lowerMapLayer.length/2;
-                    boolean placing = state.equals(State.Walking) ? true : false;
+                    boolean placing = state.equals(State.Walking);
                     // If line was placed successfully or mining: Increase working interval
                     if (!placing || isLinePlaced()) {
                         int newPlacedLine = Math.min(workingInterval.getRight()+1, lastPlacedLine + linesPerRun.get());
@@ -1935,7 +1935,7 @@ public class SuppressionPrinter extends Module implements MapPrinter {
     }
 
     private boolean isLinePlaced(){
-        for (int x = workingInterval.getRight() - linesPerRun.get() + 1; x <= workingInterval.getRight(); x++) {
+        for (int x = workingInterval.getLeft(); x < workingInterval.getLeft() + linesPerRun.get(); x++) {
             for (int z = 0; z < lowerMapLayer[0].length; z++) {
                 for (int y = 0; y < lowerMapLayer[x][z].length; y++) {
                     Block block = getActiveMapLayer()[x][z][y];
