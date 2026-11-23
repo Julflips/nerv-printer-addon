@@ -126,19 +126,17 @@ public final class LocalTCPTransport {
                 masterSocket = socket;
             }
 
-            writeLine(
-                socket,
-                "register:" + MinecraftClient.getInstance()
-                    .getSession().getUsername()
-            );
-
             Thread readThread = new Thread(
                 () -> readLoop(socket),
                 "map-printer-tcp-client"
             );
             readThread.setDaemon(true);
             readThread.start();
-            ChatUtils.info("§aSuccessfully §bconnected to §aMaster Server");
+            writeLine(
+                socket,
+                "register:" + MinecraftClient.getInstance()
+                    .getSession().getUsername()
+            );
             return true;
         } catch (IOException e) {
             closeQuietly(socket);
@@ -359,7 +357,6 @@ public final class LocalTCPTransport {
     }
 
     private static void close(boolean notifyPeers) {
-        ChatUtils.info("Closing all connections.");
         Socket currentMaster;
         List<Socket> currentSlaves;
         ServerSocket currentServer;

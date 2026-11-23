@@ -117,7 +117,10 @@ public final class SlaveSystem {
             finishedSlavesDict.clear();
             slavesLayerDict.clear();
         }
-        if (printerModule.isActive()) printerModule.toggle();
+        if (printerModule.isActive()) {
+            ChatUtils.info("Connection closed. Stopping module...");
+            printerModule.toggle();
+        }
     }
 
     public static void generateIntervals(ArrayList<String> slaveList) {
@@ -156,6 +159,7 @@ public final class SlaveSystem {
                 case "layer":
                     boolean upper = Boolean.parseBoolean(colonSplit[1]);
                     printerModule.setLayer(upper);
+                    ChatUtils.info("§aSuccessfully connected to Master Server");
                     ChatUtils.info("§aMove this bot to the " + (upper ? "§bupper" : "§blower") + " §alayer before starting");
                     break;
                 case "interval":
