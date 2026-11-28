@@ -30,7 +30,7 @@ To detect map chunks, you can either use a map item or enable a printer module a
 An outline of the map chunk will then be rendered.
 If you do not place your platform on a mushroom island, keep in mind you need to place light sources to prevent mob spawning.
 
-You can find all mapart platform schematics [here](Documentation/Schematics).
+**You can find all mapart platform schematics [here](Documentation/Schematics).**
 
 ## Workflow
 
@@ -67,17 +67,14 @@ Finally, it proceeds placing the next NBT file or idles until there is a new fil
 
 
 
-### Carpet (Flat) Printer
+### Carpet Printer (Flat)
 The Carpet Printer prints the map line-by-line and does not reuse carpet items, making it only suited for servers where carpet duping is enabled.
 You can find the full documentation [here](Documentation/CarpetGuide.md).
 
-### Suppression Printer
+### Suppression Printer (Staircased)
 The Suppression printer uses 2-layer color suppression to build full color staircased maps while essentially building 2 flat maps and mining it again line-by-line.
-The module requires 2-5 accounts to run.
-Each bot is assigned to either the upper or lower layer.
-The target layer will be mentioned in chat on start-up.
-Move the bot to the layer before the print is started on the master account.
-You can change the schematic however you like, however, the lower and upper layer bots share the material chests so they need to be accessible from both layers.
+**The module requires 2-5 accounts to run.**
+You can find the full documentation [here](Documentation/SuppressionGuide.md).
 
 ### Map Namer
 Semi-automatically names unnamed map items in inventory. Pauses on anvil break and insufficient xp and can be resumed.

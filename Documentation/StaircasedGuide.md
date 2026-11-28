@@ -14,7 +14,7 @@ The schematic linked below uses the shallow water color.
 
 ## Platform Setup
 
-A Litematica file with an example map area can be found [here](Schematics/StaircasedPrinter.litematic).
+A Litematica file with an example map area can be found [here](Schematics/Outdated/StaircasedPrinter.litematic).
 
 You can design your own platform as long as it fulfills the following criteria:
 - The setup must be north of the map area.
