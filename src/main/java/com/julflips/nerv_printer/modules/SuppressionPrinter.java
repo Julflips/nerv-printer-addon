@@ -1934,8 +1934,9 @@ public class SuppressionPrinter extends Module implements MapPrinter {
         }
     }
 
-    private boolean isLinePlaced(){
+    private boolean isLinePlaced() {
         for (int x = workingInterval.getLeft(); x < workingInterval.getLeft() + linesPerRun.get(); x++) {
+            if (!Utils.isInInterval(workingInterval, x)) break;
             for (int z = 0; z < lowerMapLayer[0].length; z++) {
                 for (int y = 0; y < lowerMapLayer[x][z].length; y++) {
                     Block block = getActiveMapLayer()[x][z][y];
